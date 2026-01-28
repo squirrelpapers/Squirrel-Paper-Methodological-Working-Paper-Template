@@ -1,0 +1,235 @@
+\documentclass[10pt,academicons]{article}
+
+\usepackage{SP}         % Layout, macros, colours, header etc.
+\usepackage{lmodern}    % (optional) Explicit classic LaTeX look (often already default)
+
+% --- Layout tweak: narrower text block (more outer margin) ---
+\setlength{\textwidth}{14.0cm}
+\setlength{\oddsidemargin}{2.525cm}
+\setlength{\evensidemargin}{2.525cm}
+\linespread{1.03}
+
+% --- Writing helpers (optional but useful for templates) ---
+% If your SP.sty already loads a todo package, you can remove this.
+\usepackage[colorinlistoftodos,prependcaption,textsize=small]{todonotes}
+
+% ============================================================
+% Paper Metadata
+% ============================================================
+% Purpose: Keep this metadata consistent across the three papers.
+% Replace placeholders per project (FDO / GSAS / STL-PA).
+
+\title{Title} % TODO: Replace with final paper title (project-specific)
+
+\begin{document}
+\maketitle
+
+% ============================================================
+% Authors & Affiliations
+% ============================================================
+% Purpose:
+% - Keep author formatting identical across all Squirrel Papers.
+% - ORCID iDs should be persistent, affiliations kept concise.
+
+\authorSection{
+    \anAuthor{Name}{0000-1111-2222-3333}{1},
+    \anAuthor{Name}{0000-1111-2222-3333}{2}
+}
+\affiliationSection{
+    \anAffiliation{1}{Affiliation, Place, Country}{}
+    \anAffiliation{2}{Affiliation, Place, Country}{}
+}
+
+% ============================================================
+% Abstract, Keywords, DOI
+% ============================================================
+% Purpose:
+% - Abstract should be method-focused: problem → method → implementation → evidence → reuse.
+% - Avoid: long literature review, tool feature lists, or organisational context here.
+
+\abstract{
+% TODO (COMMON): 1--2 sentences: methodological problem and why it matters (domain-neutral if possible).
+% TODO (PROJECT): Name the method (GSAS / STL-PA / FDO reference implementation) and what it does.
+% TODO (COMMON): Mention that the method is operationalised in a software reference implementation.
+% TODO (COMMON): Briefly state what the example demonstrates and what is reusable/transferrable.
+% TODO (COMMON): 120--180 words is usually a good range for this template style.
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
+}
+
+\keywords{
+% TODO (PROJECT): 5--8 keywords. Prefer concrete terms (e.g., "SKOS alignment", "place alignment", "FAIR Digital Objects").
+key1, key2, key3
+}
+
+\doi{10.5281/zenodo.xyz} % TODO: Replace with Zenodo DOI once minted
+\noindent
+
+% ============================================================
+% 1. Introduction
+% ============================================================
+\section{Introduction}
+% Purpose:
+% - Introduce the methodological problem space (not the tool).
+% - State the contribution clearly as a method + reference implementation.
+% Include:
+% - 1 paragraph: background and pain point (alignment / interoperability / reproducibility).
+% - 1 paragraph: what existing approaches miss (the gap).
+% - 1 paragraph: what this paper contributes (method + software reference implementation + example).
+% Avoid:
+% - Detailed architecture, parameter lists, or long related work here.
+
+\todo[inline]{(COMMON) Add a 2--3 paragraph introduction: problem, gap, contribution. Keep it method-first.}
+\todo[inline]{(PROJECT) Insert the project framing: FDO / GSAS / STL-PA and the specific alignment challenge.}
+
+% ============================================================
+% 2. Background and Related Concepts
+% ============================================================
+\section{Background and Related Concepts}
+% Purpose:
+% - Provide only the conceptual minimum a reader needs to understand the method.
+% - Keep related work selective and directly relevant.
+% Include (choose what's relevant):
+% - For FDO paper: FAIR Digital Objects, metadata packaging, crosswalks, provenance basics.
+% - For GSAS: SKOS, mapping relations, semantic similarity, gradual alignment concepts.
+% - For STL-PA: gazetteers, place identity, spatio-temporal uncertainty, lexical matching.
+% Avoid:
+% - Exhaustive surveys. Prefer "positioning" over "coverage".
+
+\todo[inline]{(COMMON) Add 3--6 key references and define core terms used by the method.}
+\todo[inline]{(PROJECT) Add only the background needed: SKOS vs place alignment vs FDO packaging.}
+
+% ============================================================
+% 3. The Method
+% ============================================================
+\section{The Method}
+% Purpose:
+% - Describe the method independent of a particular software implementation.
+% - Make it transferable: inputs, outputs, steps, decision logic.
+% Include:
+% - Problem definition and assumptions.
+% - Inputs and outputs (formal/structured, ideally bullet points).
+% - Step-by-step procedure (subsections 3.1--3.n).
+% - If scoring is involved: define components, normalisation, weighting (conceptually).
+% Avoid:
+% - File names, CLI flags, internal classes (that goes to Section 4).
+
+\subsection{Inputs and Outputs}
+% Include:
+% - Inputs: datasets, identifiers, metadata fields, coordinate/temporal ranges, vocabularies, etc.
+% - Outputs: aligned pairs, confidence scores, reports, RDF, etc.
+\todo[inline]{(PROJECT) Define the method I/O formally (bulleted list).}
+
+\subsection{Procedure}
+% Include:
+% - Method steps as an ordered list.
+% - Mention optional steps and thresholds as concepts (not as code).
+\todo[inline]{(PROJECT) Describe the method steps (ordered). Keep it implementation-agnostic.}
+
+\subsection{Quality Signals and Decision Logic (if applicable)}
+% Include:
+% - How confidence/quality is computed (e.g., lexical, spatial, temporal, semantic components).
+% - How conflicts are handled (ties, ambiguity, manual override).
+\todo[inline]{(PROJECT) Explain scoring/weights/thresholds conceptually (no parameter dumps).}
+
+% ============================================================
+% 4. Software Reference Implementation
+% ============================================================
+\section{Software Reference Implementation}
+% Purpose:
+% - Show how the method is operationalised in code, reproducibly.
+% - Provide enough detail for reuse, but keep it readable.
+% Include:
+% - Implementation overview (architecture/workflow diagram optional).
+% - Data flow: input formats → processing → outputs.
+% - Reproducibility hooks: configuration, deterministic runs, logging, provenance.
+% Avoid:
+% - Full API documentation (link out instead).
+
+\subsection{Implementation Overview}
+\todo[inline]{(PROJECT) Summarise architecture/workflow in 1--2 paragraphs.}
+
+\subsection{Reproducibility and Reuse}
+% Include:
+% - Licence, versioning, how to run, expected runtime/requirements (brief).
+% - Where the code and example data live (DOI/URL).
+\todo[inline]{(PROJECT) Add "how to run" at a high level (1 short paragraph).}
+
+% ============================================================
+% 5. Application Example
+% ============================================================
+\section{Application Example}
+% Purpose:
+% - Demonstrate the method on a concrete example.
+% - Focus on what the example reveals about the method.
+% Include:
+% - Brief dataset description (source, size, key fields).
+% - What was aligned and what the outputs look like.
+% - 1--2 illustrative cases (success + ambiguous case).
+% Avoid:
+% - Too many screenshots/tables. Prefer a few strong examples.
+
+\todo[inline]{(PROJECT) Insert your chosen example and 1--2 key results that illustrate behaviour.}
+
+% ============================================================
+% 6. Discussion
+% ============================================================
+\section{Discussion}
+% Purpose:
+% - Reflect critically: strengths, limitations, trade-offs.
+% - Explain where the method generalises and where it doesn't.
+% Include:
+% - What works well and why.
+% - Failure modes / edge cases.
+% - Transferability to other datasets/domains.
+% Avoid:
+% - Repeating the method section.
+
+\todo[inline]{(COMMON) Add strengths/limitations and transferability.}
+\todo[inline]{(PROJECT) Add project-specific caveats (e.g., SKOS ambiguity; geo uncertainty; metadata completeness).}
+
+% ============================================================
+% 7. Conclusion and Outlook
+% ============================================================
+\section{Conclusion and Outlook}
+% Purpose:
+% - Crisp summary of the contribution.
+% - Next steps: evaluation, integration, community, roadmap.
+% Include:
+% - 2--4 bullet points of contributions.
+% - Outlook items (short).
+\todo[inline]{(COMMON) Add 2--4 bullet contribution summary and a short outlook.}
+
+% ============================================================
+% 8. Availability
+% ============================================================
+\section{Availability}
+% Purpose:
+% - Make the paper actionable: where is code/data, under what licence, how to cite.
+% Include:
+% - Code repository link, release/DOI, licence.
+% - Data sources and their licences.
+% - Citation recommendation.
+\todo[inline]{(PROJECT) Add repository, release DOI, licence, and data source citations.}
+
+% ============================================================
+% Figures (Example)
+% ============================================================
+% Optional: keep figures close to where referenced, but avoid overusing [h!].
+% Consider [t] or [htbp] for better placement.
+%
+% \begin{figure}[htbp]
+%  \begin{center}
+%   \includegraphics[width=12cm]{img/SquirrelPapersLogo.png}
+%   \caption{Caption. Licence.}
+%   \label{fig:logo}
+%  \end{center}
+% \end{figure}
+
+% ============================================================
+% References
+% ============================================================
+\referenceSection
+\bibliographystyle{SP}
+\bibliography{Bibliography.bib}
+
+\end{document}
